@@ -18,6 +18,31 @@ import os
 import re
 from datetime import datetime
 
+def load_ability_mapping():
+    """Load the ability name to number mapping from abilities.names.txt."""
+    ability_map = {}
+    
+    try:
+        with open('abilities.names.txt', 'r', encoding='utf-8') as f:
+            lines = f.readlines()
+        
+        for i, line in enumerate(lines):
+            if line.startswith('+"') and line.endswith('"\n'):
+                # Extract ability name (remove +" and ")
+                ability_name = line[2:-2]
+                # Map ability name to number (0-based)
+                ability_map[ability_name] = i
+        
+        print(f"📚 Loaded {len(ability_map)} ability mappings")
+        return ability_map
+        
+    except FileNotFoundError:
+        print(f"❌ Error: abilities.names.txt not found!")
+        return {}
+    except Exception as e:
+        print(f"❌ Error loading abilities: {e}")
+        return {}
+
 def load_custom_pokemon():
     """Load custom Pokémon data from JSON file."""
     try:
@@ -79,7 +104,7 @@ def parse_pokemon_line(line):
         print(f"⚠️  Warning: Could not parse line for {pokemon_name}: {e}")
         return None
 
-def apply_custom_changes(base_lines, custom_pokemon):
+def apply_custom_changes(base_lines, custom_pokemon, ability_map):
     """Apply custom changes to the base stats."""
     modified_lines = base_lines.copy()
     changes_applied = 0
@@ -101,7 +126,7 @@ def apply_custom_changes(base_lines, custom_pokemon):
             continue
         
         # Create the modified line
-        modified_line = create_modified_line(original_line, custom_data)
+        modified_line = create_modified_line(original_line, custom_data, ability_map)
         if modified_line:
             modified_lines[line_index] = modified_line
             changes_applied += 1
@@ -110,8 +135,8 @@ def apply_custom_changes(base_lines, custom_pokemon):
     print(f"📊 Applied changes to {changes_applied} Pokémon")
     return modified_lines
 
-def create_modified_line(original_line, custom_data):
-    """Create a modified line with custom stats."""
+def create_modified_line(original_line, custom_data, ability_map):
+    """Create a modified line with custom stats, types, and abilities."""
     try:
         # Split the original line by commas, but preserve original spacing
         parts = original_line.split(',')
@@ -129,6 +154,37 @@ def create_modified_line(original_line, custom_data):
             parts[5] = f" {custom_data['Sp Atk']}"
         if 'Sp Def' in custom_data:
             parts[6] = f" {custom_data['Sp Def']}"
+        
+        # Update types (positions 7 and 8)
+        if 'Type1' in custom_data:
+            parts[7] = f" {custom_data['Type1']}"
+        if 'Type2' in custom_data:
+            parts[8] = f" {custom_data['Type2']}"
+        
+        # Update abilities (positions 20, 21, and 22)
+        if 'Ability1' in custom_data and custom_data['Ability1'] != '0':
+            ability_name = custom_data['Ability1']
+            if ability_name in ability_map:
+                ability_num = ability_map[ability_name]
+                parts[20] = f" {ability_num}"
+            else:
+                print(f"⚠️  Warning: Unknown ability '{ability_name}' for Ability1")
+        
+        if 'Ability2' in custom_data and custom_data['Ability2'] != '0':
+            ability_name = custom_data['Ability2']
+            if ability_name in ability_map:
+                ability_num = ability_map[ability_name]
+                parts[21] = f" {ability_num}"
+            else:
+                print(f"⚠️  Warning: Unknown ability '{ability_name}' for Ability2")
+        
+        if 'Hidden Ability' in custom_data and custom_data['Hidden Ability'] != '0':
+            ability_name = custom_data['Hidden Ability']
+            if ability_name in ability_map:
+                ability_num = ability_map[ability_name]
+                parts[22] = f" {ability_num}"
+            else:
+                print(f"⚠️  Warning: Unknown ability '{ability_name}' for Hidden Ability")
         
         # Reconstruct the line with original spacing preserved
         modified_line = ','.join(parts)
@@ -192,6 +248,12 @@ def main():
     print("This script creates a balance patch by applying custom changes")
     print("and automatically fixing spacing issues.")
     
+    # Load ability mapping
+    ability_map = load_ability_mapping()
+    if not ability_map:
+        print("❌ No ability mapping found. Exiting.")
+        return
+    
     # Load custom Pokémon data
     custom_pokemon = load_custom_pokemon()
     if not custom_pokemon:
@@ -209,7 +271,7 @@ def main():
     print(f"📁 Loaded {len(base_lines)} base stat lines")
     
     # Apply custom changes
-    modified_lines = apply_custom_changes(base_lines, custom_pokemon)
+    modified_lines = apply_custom_changes(base_lines, custom_pokemon, ability_map)
     
     # Fix spacing issues
     fixed_lines = fix_spacing_issues(modified_lines)
