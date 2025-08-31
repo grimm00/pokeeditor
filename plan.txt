@@ -6,13 +6,37 @@ That said, I think I know a program flow that might work for us.
 hung up on some parts, so some of these may need to be deleted. We may even need to revert to a simpler state while retaining the directory structure
 we made before. We just need a grasp of what's going on really so we can move on.
 
-2. Since pasting the table BACK into HMA is causing issues, but it does maintain a lot of the values in the expected fields. I'm thinking we can still
+2. ✅ COMPLETED: Since pasting the table BACK into HMA is causing issues, but it does maintain a lot of the values in the expected fields. I'm thinking we can still
 generate the table from our custom script, but when I can copy and post the results FROM HMA and create a page/reference that I can read from to manually
 edit any wrong value. 
 
-3. After deleting files and establishing a plan of action, we need to work on each python file one by one (the ones necessary) and test them
-before moving onto the next. The test output can be made to a text/md file. 
+   COMPLETED TASKS:
+   - Generated HMA-compatible format (txt_files/hma_pokemon_table.txt)
+   - Created HMA reference document (mds/HMA_REFERENCE.md)
+   - Created comparison template (mds/HMA_COMPARISON.md)
+   - Established workflow for manual editing and verification 
+
+3. 🚨 IMMEDIATE PRIORITY: Recover missing custom_pokemon.json from ROM patch
+
+   RECOVERY STRATEGY:
+   - Use extract_rom_data.py to parse existing ROM patch data
+   - Automatically recreate custom_pokemon.json with correct format
+   - Validate recovered data against expected values
+   - Test the complete workflow end-to-end
+
+4. NEXT STEPS: After recovery, test all essential Python scripts to ensure they work with new directory structure
+   before moving onto the next. The test output can be made to a text/md file.
+
+   NEXT PRIORITIES:
+   - Test all essential Python scripts to ensure they work with new directory structure
+   - Establish the manual editing workflow using the generated reference documents
+   - Test the HMA format generation and verify it works correctly
+   - Create a simple validation script to check data integrity 
 
 DATA_STRUCTURE_REFERENCE adjustments:
 - As I am looking to modify the game, do NOT look for impossible type combinations, as I may modify typings in future versions
-- 
+- Each ability corresponds to a number. This seems to be the main reference for the game to get the ability internally. For some reason,
+the "data.abilities.name" table has "Stench" in it. Otherwise, this doesn't affect ROM hack gameplay as the abilities show just fine there,
+but it is worth mentioning as it will help to have a reference for which ability corresponds with what. 
+-- With that in mind, this also applies to the hidden ability field.
+-- I had an "abilities.txt" file somewhere that had a fresh copy of abilites (not sure it it was copied from HMA or made in my older script)

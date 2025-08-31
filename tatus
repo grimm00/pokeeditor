@@ -1,0 +1,10 @@
+[33mbaf87dd[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeat/hexmaniac-integration[m[33m)[m feat(project): Complete project reorganization and data structure analysis
+[33m783f519[m Just a commit to get out of here
+[33m8cf8709[m[33m ([m[1;31morigin/feat/hexmaniac-integration[m[33m)[m feat(scripts): Overhaul HMA patch generation and add Excel export
+[33mbf229cb[m fix(script): Overhaul parser to support new HMA table format
+[33m60a8e2a[m Added 5 changes to Pokemon
+[33m920bd9c[m Removed HexManiacAdvance
+[33m99ea4b2[m feat(script): Generate complete TFL table for full replacement
+[33mcbb09e5[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m Fixed README
+[33m4367989[m Added README.md
+[33mb07f751[m[33m ([m[1;31morigin/working[m[33m, [m[1;31morigin/feat/json-upload-download[m[33m, [m[1;32mworking[m[33m, [m[1;32mfeat/json-upload-download[m[33m)[m feat: Implement full session management with JSON import/export

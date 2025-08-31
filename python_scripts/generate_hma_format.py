@@ -157,24 +157,46 @@ def generate_hma_table_data(custom_data):
             custom = custom_data[species_name]
             modified_count += 1
             
-            # Apply custom modifications
-            if 'hp' in custom:
+            # Apply custom modifications (handle both field name formats)
+            if 'HP' in custom:
+                current_hp = str(custom['HP'])
+            elif 'hp' in custom:
                 current_hp = str(custom['hp'])
-            if 'attack' in custom:
+                
+            if 'Attack' in custom:
+                current_attack = str(custom['Attack'])
+            elif 'attack' in custom:
                 current_attack = str(custom['attack'])
-            if 'defense' in custom:
+                
+            if 'Defense' in custom:
+                current_defense = str(custom['Defense'])
+            elif 'defense' in custom:
                 current_defense = str(custom['defense'])
-            if 'speed' in custom:
+                
+            if 'Speed' in custom:
+                current_speed = str(custom['Speed'])
+            elif 'speed' in custom:
                 current_speed = str(custom['speed'])
-            if 'sp_attack' in custom:
+                
+            if 'Sp Atk' in custom:
+                current_sp_attack = str(custom['Sp Atk'])
+            elif 'sp_attack' in custom:
                 current_sp_attack = str(custom['sp_attack'])
-            if 'sp_defense' in custom:
+                
+            if 'Sp Def' in custom:
+                current_sp_defense = str(custom['Sp Def'])
+            elif 'sp_defense' in custom:
                 current_sp_defense = str(custom['sp_defense'])
             
-            # Handle types
-            if 'type1' in custom:
+            # Handle types (check both field name formats)
+            if 'Type 1' in custom:
+                current_type1 = custom['Type 1']
+            elif 'type1' in custom:
                 current_type1 = custom['type1']
-            if 'type2' in custom:
+                
+            if 'Type 2' in custom:
+                current_type2 = custom['Type 2']
+            elif 'type2' in custom:
                 current_type2 = custom['type2']
             
             print(f"Modified: {species_name}")

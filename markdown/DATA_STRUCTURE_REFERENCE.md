@@ -3,6 +3,8 @@
 ## **🎯 Purpose**
 This guide explains the structure of Pokémon data files, what each column means, expected value ranges, and how to identify discrepancies when comparing data from different sources.
 
+**⚠️ IMPORTANT: This guide is designed for ROM hacking projects where you may modify Pokémon types and abilities.**
+
 ---
 
 ## **📋 Data File Structure**
@@ -54,7 +56,7 @@ This guide explains the structure of Pokémon data files, what each column means
 #### **Discrepancy Checks:**
 - **Invalid Types**: Any type not in the valid list
 - **Missing Types**: Empty type fields
-- **Type Combinations**: Check for impossible combinations (e.g., Normal + Ghost)
+- **⚠️ Type Combinations**: **DO NOT validate for "impossible" combinations** - You may modify typings in future versions for ROM hacking
 
 ### **Column 10: Catch Rate**
 - **Expected Range**: 3-255
@@ -124,8 +126,17 @@ This guide explains the structure of Pokémon data files, what each column means
 ### **Columns 21-22: Abilities**
 - **Column 21**: Primary Ability
 - **Column 22**: Secondary Ability (can be `-------` if none)
-- **Expected**: Valid ability names or `-------`
-- **Discrepancy Check**: Invalid ability names or corrupted text
+
+#### **⚠️ CRITICAL: Ability Numbering System**
+- **Each ability corresponds to a number** - This is the main reference for the game to get abilities internally
+- **The "data.abilities.name" table has "Stench" in it** - This is a known reference issue
+- **This doesn't affect ROM hack gameplay** as abilities display fine, but it's important for understanding the data structure
+- **Hidden abilities also use this numbering system** (Column 25)
+
+#### **Expected**: Valid ability names or `-------`
+#### **Discrepancy Check**: Invalid ability names or corrupted text
+
+**Note**: You mentioned having an "abilities.txt" file with a fresh copy of abilities. This could be valuable for cross-referencing ability names with their internal numbers.
 
 ### **Column 23: Run Rate**
 - **Expected Range**: 0-255
@@ -145,6 +156,7 @@ This guide explains the structure of Pokémon data files, what each column means
 
 ### **Column 25: Hidden Ability**
 - **Expected**: Valid ability name or `-------` if none
+- **⚠️ Uses same ability numbering system** as Columns 21-22
 - **Discrepancy Check**: Invalid ability names or corrupted text
 
 ### **Column 26: Padding**
@@ -164,7 +176,7 @@ This guide explains the structure of Pokémon data files, what each column means
 ### **2. Type Issues**
 - **Invalid Types**: Types not in the valid list
 - **Missing Types**: Empty type fields
-- **Impossible Combinations**: Certain type combinations that don't exist
+- **⚠️ Type Combinations**: **DO NOT validate for "impossible" combinations** - You may modify typings for ROM hacking
 
 ### **3. Format Issues**
 - **Missing Delimiters**: Missing `#` around names, missing parentheses
@@ -176,27 +188,35 @@ This guide explains the structure of Pokémon data files, what each column means
 - **Negative Values**: Where they shouldn't exist
 - **Extreme Values**: Unrealistically high or low values
 
+### **5. Ability Issues**
+- **Invalid Ability Names**: Abilities not in the valid list
+- **Numbering Mismatches**: Ability names that don't correspond to expected internal numbers
+- **Reference Issues**: Like "Stench" in the abilities table
+
 ---
 
 ## **🔧 How to Use This Guide**
 
 ### **For Data Validation:**
 1. **Check Stat Ranges**: Ensure all stats are 1-255
-2. **Verify Types**: Confirm types are valid and combinations make sense
+2. **Verify Types**: Confirm types are valid (but don't restrict combinations)
 3. **Validate EV Yields**: Check EV totals are 1-3
 4. **Check Format**: Ensure proper delimiters and structure
+5. **Verify Abilities**: Check ability names are valid (understanding the numbering system)
 
 ### **For Discrepancy Detection:**
 1. **Compare Sources**: Compare data from different sources
 2. **Look for Patterns**: Identify systematic issues
 3. **Validate Logic**: Check if values make sense together
 4. **Cross-Reference**: Use official sources to verify data
+5. **Consider ROM Hacking**: Remember you may modify types and abilities
 
 ### **For Manual Correction:**
 1. **Identify the Issue**: Use this guide to understand what's wrong
 2. **Find Correct Values**: Reference official sources or base data
 3. **Apply Fixes**: Correct the specific problematic fields
 4. **Revalidate**: Run validation checks after corrections
+5. **Document Changes**: Keep track of modifications for ROM hacking
 
 ---
 
@@ -209,7 +229,7 @@ This guide explains the structure of Pokémon data files, what each column means
 
 ### **Validation Results:**
 - ✅ **Stats**: All within 1-255 range
-- ✅ **Types**: Valid Grass/Poison combination
+- ✅ **Types**: Valid Grass/Poison combination (and valid for ROM hacking modifications)
 - ✅ **EV Yield**: (0 0 0 0 1 0) = 1 total (valid)
 - ✅ **Gender Ratio**: Valid "87% Male" format
 - ✅ **Growth Rate**: Valid "Medium Slow"
@@ -228,5 +248,27 @@ This guide explains the structure of Pokémon data files, what each column means
 2. **Identify discrepancies** using the validation checks
 3. **Document issues** for manual correction
 4. **Establish workflow** for fixing problematic entries
+5. **Consider ROM hacking modifications** when validating types and abilities
 
-**This reference will help ensure data quality and consistency across all sources!** ✅
+**This reference will help ensure data quality and consistency across all sources while supporting your ROM hacking goals!** ✅
+
+---
+
+## **⚠️ ROM Hacking Considerations**
+
+### **Type Modifications:**
+- **You may change Pokémon types** for balance or creative purposes
+- **Don't restrict "impossible" combinations** - they might be intentional
+- **Focus on valid type names** rather than combination logic
+
+### **Ability Modifications:**
+- **Understand the numbering system** - abilities correspond to internal numbers
+- **Reference your abilities.txt file** for cross-checking
+- **Be aware of table inconsistencies** like "Stench" in the abilities table
+- **Hidden abilities use the same system** as regular abilities
+
+### **Validation Approach:**
+- **Validate format and ranges** (stats, EVs, etc.)
+- **Validate individual values** (types, abilities, etc.)
+- **Don't over-restrict** combinations that might be intentional modifications
+- **Document your changes** for future reference

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+1#!/usr/bin/env python3
 """
 Pokémon Rebalancing Tool - Script Runner
 Helps navigate the organized directory structure and run scripts easily.
@@ -19,7 +19,11 @@ def list_scripts():
     scripts = {
         "generate_cache.py": "Generate Pokémon cache from PokéAPI",
         "export_to_excel.py": "Export data to Excel format",
-        "generate_hma_format.py": "Generate HMA internal table format (RECOMMENDED)"
+        "generate_hma_format.py": "Generate HMA internal table format (RECOMMENDED)",
+        "generate_hma_reference.py": "Generate HMA reference document for manual editing",
+        "create_hma_comparison.py": "Create comparison template for HMA data verification",
+        "extract_rom_data.py": "Extract Pokémon data from ROM patches (RECOVERY)",
+        "validate_rom_data.py": "Validate ROM data against custom data"
     }
     
     print("\n📁 Available Scripts:")
@@ -69,7 +73,8 @@ def show_directory_info():
         "json_files/": "JSON data files (custom_pokemon.json, cache, etc.)",
         "tfl_files/": "Table Format Language files (for reference/debugging)",
         "txt_files/": "Text files including HMA table format (correct format)",
-        "excel_files/": "Excel spreadsheet files"
+        "excel_files/": "Excel spreadsheet files",
+        "mds/": "Markdown documentation and reference files"
     }
     
     for dir_name, description in directories.items():

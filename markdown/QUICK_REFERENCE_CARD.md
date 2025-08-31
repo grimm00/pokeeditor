@@ -30,9 +30,13 @@
 
 ### **⚠️ Yellow Flags (Suspicious)**
 - Stats that seem too low for evolution stage
-- Unusual type combinations
 - Missing or corrupted text fields
 - Values outside expected ranges
+
+### **🟡 ROM Hacking Notes**
+- **Don't restrict type combinations** - you may modify them
+- **Abilities use numbering system** - each name corresponds to internal number
+- **Focus on valid individual values** rather than "impossible" combinations
 
 ---
 
@@ -73,13 +77,29 @@ Monster, Water1, Bug, Flying, Field, Fairy, Grass, Human-Like, Water3, Mineral, 
 
 ---
 
+## **⚠️ ROM Hacking Considerations**
+
+### **Type Validation:**
+- ✅ Check individual types are valid names
+- ❌ Don't restrict type combinations
+- 🎯 You may modify types for balance/creativity
+
+### **Ability Validation:**
+- ✅ Check ability names are valid
+- 🔢 Remember abilities correspond to internal numbers
+- 📁 Reference your abilities.txt file for cross-checking
+- ⚠️ Be aware of table inconsistencies (like "Stench")
+
+---
+
 ## **📝 Quick Validation Steps**
 
 1. **Check Stats**: All 1-255?
-2. **Check Types**: Valid type names?
+2. **Check Types**: Valid type names? (don't restrict combinations)
 3. **Check EV Total**: Sum = 1-3?
 4. **Check Format**: Proper delimiters?
 5. **Check Ranges**: Values in expected bounds?
+6. **Check Abilities**: Valid names? (consider numbering system)
 
 ---
 
@@ -89,5 +109,16 @@ Monster, Water1, Bug, Flying, Field, Fairy, Grass, Human-Like, Water3, Mineral, 
 - Validating custom modifications
 - Spot-checking for errors
 - Quick format verification
+- **ROM hacking modifications**
 
 **Keep this handy for rapid validation!** ⚡
+
+---
+
+## **🔍 Special Notes for ROM Hacking**
+
+- **Types**: Validate names, not combinations
+- **Abilities**: Understand the numbering system
+- **Modifications**: Document your changes
+- **Validation**: Focus on format and ranges, not "impossible" values
+- **Reference**: Use your abilities.txt file for cross-checking
