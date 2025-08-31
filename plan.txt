@@ -1,0 +1,18 @@
+Okay I feel like some of these files may be redundant and your processing seems to get hung up somewhere along the way. I think we should definitely show it up and figure out a roadmap on what we need to do. 
+
+That said, I think I know a program flow that might work for us. 
+
+1. First, we need to get a grasp of each file's importance, because some of these files were made for testing purposes, but the cursor agent was
+hung up on some parts, so some of these may need to be deleted. We may even need to revert to a simpler state while retaining the directory structure
+we made before. We just need a grasp of what's going on really so we can move on.
+
+2. Since pasting the table BACK into HMA is causing issues, but it does maintain a lot of the values in the expected fields. I'm thinking we can still
+generate the table from our custom script, but when I can copy and post the results FROM HMA and create a page/reference that I can read from to manually
+edit any wrong value. 
+
+3. After deleting files and establishing a plan of action, we need to work on each python file one by one (the ones necessary) and test them
+before moving onto the next. The test output can be made to a text/md file. 
+
+DATA_STRUCTURE_REFERENCE adjustments:
+- As I am looking to modify the game, do NOT look for impossible type combinations, as I may modify typings in future versions
+- 
