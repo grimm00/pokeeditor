@@ -1,0 +1,372 @@
+{
+  "Vileplume": {
+    "Name": "Vileplume",
+    "HP": 80,
+    "Attack": 85,
+    "Defense": 50,
+    "Speed": 110,
+    "Sp Atk": 90,
+    "Sp Def": 45,
+    "BST": 460
+  },
+  "Exeggutor": {
+    "Name": "Exeggutor",
+    "HP": 105,
+    "Attack": 50,
+    "Defense": 85,
+    "Speed": 60,
+    "Sp Atk": 145,
+    "Sp Def": 75,
+    "BST": 520
+  },
+  "Weezing": {
+    "Name": "Weezing",
+    "HP": 90,
+    "Attack": 120,
+    "Defense": 60,
+    "Speed": 85,
+    "Sp Atk": 70,
+    "Sp Def": 60,
+    "BST": 485
+  },
+  "Rhyhorn": {
+    "Name": "Rhyhorn",
+    "HP": 85,
+    "Attack": 95,
+    "Defense": 25,
+    "Speed": 30,
+    "Sp Atk": 30,
+    "Sp Def": 120,
+    "BST": 385
+  },
+  "Electabuzz": {
+    "Name": "Electabuzz",
+    "HP": 85,
+    "Attack": 103,
+    "Defense": 57,
+    "Speed": 105,
+    "Sp Atk": 55,
+    "Sp Def": 85,
+    "BST": 490
+  },
+  "Magmar": {
+    "Name": "Magmar",
+    "HP": 85,
+    "Attack": 35,
+    "Defense": 77,
+    "Speed": 93,
+    "Sp Atk": 120,
+    "Sp Def": 85,
+    "BST": 495
+  },
+  "Lapras": {
+    "Name": "Lapras",
+    "HP": 130,
+    "Attack": 35,
+    "Defense": 80,
+    "Speed": 60,
+    "Sp Atk": 135,
+    "Sp Def": 95,
+    "BST": 535
+  },
+  "Flareon": {
+    "Name": "Flareon",
+    "HP": 95,
+    "Attack": 130,
+    "Defense": 65,
+    "Speed": 110,
+    "Sp Atk": 60,
+    "Sp Def": 65,
+    "BST": 525
+  },
+  "Magcargo": {
+    "Name": "Magcargo",
+    "HP": 100,
+    "Attack": 30,
+    "Defense": 120,
+    "Speed": 10,
+    "Sp Atk": 90,
+    "Sp Def": 80,
+    "BST": 430
+  },
+  "Shiftry": {
+    "Name": "Shiftry",
+    "HP": 94,
+    "Attack": 50,
+    "Defense": 60,
+    "Speed": 96,
+    "Sp Atk": 120,
+    "Sp Def": 60,
+    "BST": 480
+  },
+  "Spheal": {
+    "Name": "Spheal",
+    "HP": 80,
+    "Attack": 50,
+    "Defense": 50,
+    "Speed": 25,
+    "Sp Atk": 35,
+    "Sp Def": 50,
+    "BST": 290
+  },
+  "Sealeo": {
+    "Name": "Sealeo",
+    "HP": 110,
+    "Attack": 80,
+    "Defense": 70,
+    "Speed": 45,
+    "Sp Atk": 35,
+    "Sp Def": 70,
+    "BST": 410
+  },
+  "Walrein": {
+    "Name": "Walrein",
+    "HP": 130,
+    "Attack": 120,
+    "Defense": 90,
+    "Speed": 65,
+    "Sp Atk": 35,
+    "Sp Def": 90,
+    "BST": 530
+  },
+  "Cacturne": {
+    "Name": "Cacturne",
+    "HP": 110,
+    "Attack": 125,
+    "Defense": 70,
+    "Speed": 65,
+    "Sp Atk": 35,
+    "Sp Def": 70,
+    "BST": 475
+  },
+  "Luxio": {
+    "Name": "Luxio",
+    "HP": 70,
+    "Attack": 95,
+    "Defense": 49,
+    "Speed": 70,
+    "Sp Atk": 30,
+    "Sp Def": 49,
+    "BST": 363
+  },
+  "Luxray": {
+    "Name": "Luxray",
+    "HP": 90,
+    "Attack": 130,
+    "Defense": 69,
+    "Speed": 130,
+    "Sp Atk": 35,
+    "Sp Def": 69,
+    "BST": 523
+  },
+  "Skuntank": {
+    "Name": "Skuntank",
+    "HP": 67,
+    "Attack": 84,
+    "Defense": 71,
+    "Speed": 61,
+    "Sp Atk": 60,
+    "Sp Def": 209,
+    "BST": 552
+  },
+  "Bronzor": {
+    "Name": "Bronzor",
+    "HP": 86,
+    "Attack": 23,
+    "Defense": 24,
+    "Speed": 86,
+    "Sp Atk": 255,
+    "Sp Def": 72,
+    "BST": 546
+  },
+  "Bronzong": {
+    "Name": "Bronzong",
+    "HP": 107,
+    "Attack": 109,
+    "Defense": 116,
+    "Speed": 13,
+    "Sp Atk": 39,
+    "Sp Def": 116,
+    "BST": 500
+  },
+  "Carnivine": {
+    "Name": "Carnivine",
+    "HP": 104,
+    "Attack": 150,
+    "Defense": 72,
+    "Speed": 16,
+    "Sp Atk": 40,
+    "Sp Def": 72,
+    "BST": 454
+  },
+  "Weavile": {
+    "Name": "Weavile",
+    "HP": 70,
+    "Attack": 125,
+    "Defense": 65,
+    "Speed": 130,
+    "Sp Atk": 35,
+    "Sp Def": 85,
+    "BST": 510
+  },
+  "Electivire": {
+    "Name": "Electivire",
+    "HP": 115,
+    "Attack": 123,
+    "Defense": 97,
+    "Speed": 85,
+    "Sp Atk": 35,
+    "Sp Def": 85,
+    "BST": 540
+  },
+  "Magmortar": {
+    "Name": "Magmortar",
+    "HP": 100,
+    "Attack": 35,
+    "Defense": 87,
+    "Speed": 83,
+    "Sp Atk": 135,
+    "Sp Def": 95,
+    "BST": 535
+  },
+  "Glaceon": {
+    "Name": "Glaceon",
+    "HP": 95,
+    "Attack": 60,
+    "Defense": 65,
+    "Speed": 110,
+    "Sp Atk": 130,
+    "Sp Def": 65,
+    "BST": 525
+  },
+  "Froslass": {
+    "Name": "Froslass",
+    "HP": 70,
+    "Attack": 30,
+    "Defense": 70,
+    "Speed": 120,
+    "Sp Atk": 120,
+    "Sp Def": 70,
+    "BST": 480
+  },
+  "Zebstrika": {
+    "Name": "Zebstrika",
+    "HP": 85,
+    "Attack": 30,
+    "Defense": 73,
+    "Speed": 116,
+    "Sp Atk": 120,
+    "Sp Def": 73,
+    "BST": 497
+  },
+  "Maractus": {
+    "Name": "Maractus",
+    "HP": 95,
+    "Attack": 36,
+    "Defense": 82,
+    "Speed": 60,
+    "Sp Atk": 106,
+    "Sp Def": 82,
+    "BST": 461
+  },
+  "Garbodor": {
+    "Name": "Garbodor",
+    "HP": 82,
+    "Attack": 75,
+    "Defense": 60,
+    "Speed": 82,
+    "Sp Atk": 60,
+    "Sp Def": 166,
+    "BST": 525
+  },
+  "Zorua": {
+    "Name": "Zorua",
+    "HP": 40,
+    "Attack": 65,
+    "Defense": 80,
+    "Speed": 40,
+    "Sp Atk": 75,
+    "Sp Def": 66,
+    "BST": 366
+  },
+  "Heatmor": {
+    "Name": "Heatmor",
+    "HP": 85,
+    "Attack": 122,
+    "Defense": 86,
+    "Speed": 90,
+    "Sp Atk": 35,
+    "Sp Def": 66,
+    "BST": 484
+  },
+  "Grubbin": {
+    "Name": "Grubbin",
+    "HP": 67,
+    "Attack": 32,
+    "Defense": 55,
+    "Speed": 26,
+    "Sp Atk": 75,
+    "Sp Def": 45,
+    "BST": 300
+  },
+  "Charjabug": {
+    "Name": "Charjabug",
+    "HP": 90,
+    "Attack": 32,
+    "Defense": 95,
+    "Speed": 23,
+    "Sp Atk": 85,
+    "Sp Def": 75,
+    "BST": 400
+  },
+  "Vikavolt": {
+    "Name": "Vikavolt",
+    "HP": 107,
+    "Attack": 30,
+    "Defense": 110,
+    "Speed": 23,
+    "Sp Atk": 145,
+    "Sp Def": 85,
+    "BST": 500
+  },
+  "Oranguru": {
+    "Name": "Oranguru",
+    "HP": 110,
+    "Attack": 40,
+    "Defense": 80,
+    "Speed": 20,
+    "Sp Atk": 130,
+    "Sp Def": 110,
+    "BST": 490
+  },
+  "Pincurchin": {
+    "Name": "Pincurchin",
+    "HP": 108,
+    "Attack": 31,
+    "Defense": 95,
+    "Speed": 15,
+    "Sp Atk": 91,
+    "Sp Def": 95,
+    "BST": 435
+  },
+  "Weezing~2": {
+    "Name": "Weezing~2",
+    "HP": 90,
+    "Attack": 120,
+    "Defense": 60,
+    "Speed": 85,
+    "Sp Atk": 70,
+    "Sp Def": 60,
+    "BST": 485
+  },
+  "Melmetal~2": {
+    "Name": "Melmetal~2",
+    "HP": 143,
+    "Attack": 34,
+    "Defense": 80,
+    "Speed": 65,
+    "Sp Atk": 3,
+    "Sp Def": 199,
+    "BST": 524
+  }
+}
