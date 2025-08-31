@@ -45,16 +45,23 @@ def export_json_to_excel():
     # --- Get input from the user ---
     choice = input("Use default file paths? (Y/N): ").lower().strip()
     if choice == 'y':
-        input_filename = "custom_pokemon.json"
-        output_filename = "custom_pokedex.xlsx"
-        print("Using default filenames in the current directory.")
+        input_filename = "json_files/custom_pokemon.json"
+        output_filename = "excel_files/custom_pokedex.xlsx"
+        print("Using default filenames in the organized directory structure.")
     else:
-        input_filename = input("Enter the name of the input JSON file (e.g., custom_pokemon.json): ")
-        output_filename = input("Enter the desired name for the output Excel file (e.g., custom_pokedex.xlsx): ")
+        input_filename = input("Enter the name of the input JSON file (e.g., json_files/custom_pokemon.json): ")
+        output_filename = input("Enter the desired name for the output Excel file (e.g., excel_files/custom_pokedex.xlsx): ")
 
     # Ensure the output filename has the correct extension
     if not output_filename.endswith('.xlsx'):
         output_filename += '.xlsx'
+
+    # Ensure output directory exists
+    import os
+    output_dir = os.path.dirname(output_filename)
+    if output_dir and not os.path.exists(output_dir):
+        os.makedirs(output_dir)
+        print(f"Created directory: {output_dir}")
 
     try:
         # --- Read and process the data ---

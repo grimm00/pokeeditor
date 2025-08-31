@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 # Pokémon Rebalancing Tool
 
 An interactive, web-based application for editing and rebalancing Pokémon stats, types, and abilities. This tool is designed for Pokémon enthusiasts, fan game creators, and ROM hackers to experiment with changes, save their work, and export complete datasets for use in their own projects.
@@ -87,3 +88,97 @@ The Pokémon Rebalancing Tool should now be fully functional.
 -   **Edit Data**: Fill in any of the fields in the "Edited" column. Any field left blank will automatically keep its original value when you commit the changes.
 -   **Commit Changes**: Click the "Commit Changes" button to save your modifications. This will add the Pokémon to the "Custom Pokémon List" on the right, or update it if it's already there.
 -   **Manage Data**: Use the buttons on the right to upload a custom JSON file, or download your custom changes, the full merged dataset, or the original base data.
+=======
+# Pokémon Rebalancing Tool
+
+A comprehensive tool for rebalancing Pokémon stats, types, and abilities for ROM hacking projects using Hex Maniac Advance (HMA).
+
+## 📁 Directory Structure
+
+The project is organized into the following directories:
+
+### `python_scripts/`
+Contains all Python scripts for data processing and generation:
+- `generate_cache.py` - Generates Pokémon cache from PokéAPI
+- `export_to_excel.py` - Exports data to Excel format
+- `json_to_hma_dynamic.py` - Generates TFL files from custom JSON data
+- `validate_tfl.py` - Validates TFL file integrity
+- `diagnose_tfl.py` - Diagnoses TFL parsing issues
+- `detailed_comparison.py` - Compares different TFL formats
+- `generate_from_original.py` - Generates TFL from original data
+- `generate_from_template.py` - Generates TFL from template
+- `generate_hma_format.py` - Generates HMA internal table format
+- `analyze_working_format.py` - Analyzes working HMA formats
+
+### `json_files/`
+Contains JSON data files:
+- `custom_pokemon.json` - Your custom Pokémon modifications
+- `pokemon_cache.json` - Cached Pokémon data from PokéAPI
+- `pokemon_base_data.json` - Base Pokémon statistics
+
+### `tfl_files/`
+Contains Table Format Language (TFL) files:
+- `balance_patch_original.tfl` - Original TFL format
+- `balance_patch_fixed.tfl` - Fixed TFL format
+- `pokemon_stats_temp.tfl` - Temporary TFL from HMA paste
+- `pokemon_stats_corrected.tfl` - Corrected TFL format
+- `test_format*.tfl` - Various test TFL formats
+
+### `txt_files/`
+Contains text-based data files:
+- `pokemon.stats.txt` - Original Pokémon stats in TFL format
+- `hma_pokemon_table.txt` - HMA internal table format (correct format for HMA)
+- `balance_patch.txt` - Balance patch in text format
+- `validation_report.txt` - TFL validation reports
+- `detailed_comparison_report.txt` - Detailed format comparison reports
+
+### `excel_files/`
+Contains Excel spreadsheet files:
+- `Pokemon_Stat_Editor_All_Forms.xlsx` - Complete Pokémon editor spreadsheet
+- `pokestateditor.xslx.xlsx` - Pokémon state editor
+
+## 🚀 Quick Start
+
+1. **Load your custom modifications**:
+   ```bash
+   cd python_scripts
+   python generate_cache.py
+   ```
+
+2. **Generate HMA-compatible data** (recommended approach):
+   ```bash
+   python generate_hma_format.py
+   ```
+   This creates `txt_files/hma_pokemon_table.txt` in HMA's internal format.
+
+3. **Use in Hex Maniac Advance**:
+   - Open your ROM in HMA
+   - Navigate to the Pokemon Stats table
+   - Use HMA's table editor or scripting system to apply changes
+
+## ⚠️ Important Notes
+
+- **HMA doesn't use TFL format for pasting** - It uses its own internal table format
+- The `hma_pokemon_table.txt` file contains the correct format for HMA
+- TFL files are for reference and debugging purposes
+- Always validate your data before applying to ROMs
+
+## 🔧 Development
+
+To modify Pokémon data, edit `json_files/custom_pokemon.json` and regenerate the output files.
+
+## 📝 File Descriptions
+
+- **TFL Files**: Table Format Language files (for reference/debugging)
+- **HMA Table Format**: Internal format that HMA actually uses
+- **JSON Files**: Data storage and configuration
+- **Python Scripts**: Data processing and generation tools
+- **Excel Files**: User-friendly spreadsheet interfaces
+
+## 🐛 Troubleshooting
+
+If you encounter issues:
+1. Check the validation reports in `txt_files/`
+2. Use the diagnostic scripts in `python_scripts/`
+3. Compare with original data in `txt_files/pokemon.stats.txt`
+>>>>>>> Stashed changes
