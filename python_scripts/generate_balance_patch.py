@@ -43,6 +43,30 @@ def load_ability_mapping():
         print(f"❌ Error loading abilities: {e}")
         return {}
 
+def get_truncated_type_name(full_type_name):
+    """Convert full type names to truncated versions used in TFL files."""
+    type_mapping = {
+        "Psychic": "Psychc",
+        "Electric": "Electr", 
+        "Fighting": "Fight",
+        "Grass": "Grass",
+        "Fire": "Fire",
+        "Water": "Water",
+        "Ice": "Ice",
+        "Rock": "Rock",
+        "Ground": "Ground",
+        "Flying": "Flying",
+        "Normal": "Normal",
+        "Poison": "Poison",
+        "Bug": "Bug",
+        "Ghost": "Ghost",
+        "Steel": "Steel",
+        "Dark": "Dark",
+        "Fairy": "Fairy",
+        "Dragon": "Dragon"
+    }
+    return type_mapping.get(full_type_name, full_type_name)
+
 def load_custom_pokemon():
     """Load custom Pokémon data from JSON file."""
     try:
@@ -156,29 +180,31 @@ def create_modified_line(original_line, custom_data, ability_map):
             parts[6] = f" {custom_data['Sp Def']}"
         
         # Update types (positions 7 and 8)
-        if 'Type1' in custom_data:
-            parts[7] = f" {custom_data['Type1']}"
-        if 'Type2' in custom_data:
-            parts[8] = f" {custom_data['Type2']}"
+        if 'Type 1' in custom_data and custom_data['Type 1'] is not None:
+            truncated_type1 = get_truncated_type_name(custom_data['Type 1'])
+            parts[7] = f" {truncated_type1}"
+        if 'Type 2' in custom_data and custom_data['Type 2'] is not None:
+            truncated_type2 = get_truncated_type_name(custom_data['Type 2'])
+            parts[8] = f" {truncated_type2}"
         
         # Update abilities (positions 20, 21, and 22)
-        if 'Ability1' in custom_data and custom_data['Ability1'] != '0':
-            ability_name = custom_data['Ability1']
+        if 'Ability 1' in custom_data and custom_data['Ability 1'] is not None and custom_data['Ability 1'] != '0':
+            ability_name = custom_data['Ability 1']
             if ability_name in ability_map:
                 ability_num = ability_map[ability_name]
                 parts[20] = f" {ability_num}"
             else:
-                print(f"⚠️  Warning: Unknown ability '{ability_name}' for Ability1")
+                print(f"⚠️  Warning: Unknown ability '{ability_name}' for Ability 1")
         
-        if 'Ability2' in custom_data and custom_data['Ability2'] != '0':
-            ability_name = custom_data['Ability2']
+        if 'Ability 2' in custom_data and custom_data['Ability 2'] is not None and custom_data['Ability 2'] != '0':
+            ability_name = custom_data['Ability 2']
             if ability_name in ability_map:
                 ability_num = ability_map[ability_name]
                 parts[21] = f" {ability_num}"
             else:
-                print(f"⚠️  Warning: Unknown ability '{ability_name}' for Ability2")
+                print(f"⚠️  Warning: Unknown ability '{ability_name}' for Ability 2")
         
-        if 'Hidden Ability' in custom_data and custom_data['Hidden Ability'] != '0':
+        if 'Hidden Ability' in custom_data and custom_data['Hidden Ability'] is not None and custom_data['Hidden Ability'] != '0':
             ability_name = custom_data['Hidden Ability']
             if ability_name in ability_map:
                 ability_num = ability_map[ability_name]

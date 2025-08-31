@@ -40,3 +40,4 @@ the "data.abilities.name" table has "Stench" in it. Otherwise, this doesn't affe
 but it is worth mentioning as it will help to have a reference for which ability corresponds with what. 
 -- With that in mind, this also applies to the hidden ability field.
 -- I had an "abilities.txt" file somewhere that had a fresh copy of abilites (not sure it it was copied from HMA or made in my older script)
+
