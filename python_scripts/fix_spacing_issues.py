@@ -2,7 +2,7 @@
 """
 Fix Spacing Issues Script
 
-This script fixes spacing issues in pokemon.stats.txt by replacing all ", ," patterns
+This script fixes spacing issues in pokemon.stats.tfl by replacing all ", ," patterns
 with ", " "," (quoted space between commas, with comma after).
 
 This approach preserves the original table format perfectly and works seamlessly with HMA.
@@ -89,12 +89,12 @@ def main():
     """Main function to fix spacing issues."""
     print("Fix Spacing Issues Script")
     print("=" * 40)
-    print("This script fixes spacing issues in pokemon.stats.txt")
+    print("This script fixes spacing issues in pokemon.stats.tfl")
     print("by replacing ', ,' patterns with quoted spaces.")
     
     # File paths
-    input_file = "txt_files/pokemon.stats.txt"
-    output_file = "txt_files/pokemon.stats.fixed.txt"
+    input_file = "tfl_files/pokemon.stats.tfl"
+    output_file = "tfl_files/pokemon.stats.fixed.tfl"
     
     # Check if input file exists
     if not os.path.exists(input_file):
